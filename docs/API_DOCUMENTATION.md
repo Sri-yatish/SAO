@@ -1,7 +1,10 @@
 # Native API inventory
 
-Every endpoint is same-origin under `/api`. Hosted identity is required except
-the non-sensitive health endpoint. Pending accounts may retrieve their own
+Swagger UI is served at `/docs` and reads `/openapi.json`. It covers the public
+health and service catalog endpoints.
+
+Every API endpoint is same-origin under `/api`. Health, service discovery and
+the public events listing are available without hosted identity. Pending accounts may retrieve their own
 session/configuration; protected operations require approval. Unsafe methods
 require the exact Origin and `X-Requested-With: CampusConnect`. Errors use
 `{detail: string}`. SQL uses bound parameters.
@@ -9,6 +12,7 @@ require the exact Origin and `X-Requested-With: CampusConnect`. Errors use
 | Method / path | Permission and behavior |
 | --- | --- |
 | GET /health | Non-sensitive storage binding readiness |
+| GET /services | Public service catalog and configuration |
 | GET /session | Own identity, approval and service configuration |
 | GET, POST /requests | Own records for students; scoped queue for staff; validated creation |
 | GET, PATCH /requests/:id | Ownership/service scope; optimistic version and allowed transitions |

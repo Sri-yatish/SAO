@@ -12,8 +12,19 @@ const knowledge=(await readFile(new URL('backend/worker/knowledge.js',root),'utf
 const assistant=(await readFile(new URL('backend/worker/assistant.js',root),'utf8')).replace(/^import .*;\r?\n/m,'').replaceAll('export ','');
 const voice=(await readFile(new URL('backend/worker/voice.js',root),'utf8')).replace(/^import .*;\r?\n/m,'').replaceAll('export ','');
 const server=knowledge+'\n'+assistant+'\n'+voice+'\n'+(await readFile(new URL('backend/worker/native.js',root),'utf8')).replace(/^import .*;\r?\n/gm,'');
+const swaggerDirectory=new URL('./',import.meta.resolve('swagger-ui-dist/package.json'));
+const swaggerSource=new URL('public/swagger/',frontend);
+const swaggerAssets=Object.fromEntries(await Promise.all([
+ ['/docs',new URL('index.html',swaggerSource),'text/html'],
+ ['/docs/swagger-init.js',new URL('init.js',swaggerSource),'text/javascript'],
+ ['/docs/swagger-ui-bundle.js',new URL('swagger-ui-bundle.js',swaggerDirectory),'text/javascript'],
+ ['/docs/swagger-ui.css',new URL('swagger-ui.css',swaggerDirectory),'text/css'],
+ ['/docs/LICENSE',new URL('LICENSE',swaggerDirectory),'text/plain'],
+ ['/docs/NOTICE',new URL('NOTICE',swaggerDirectory),'text/plain'],
+ ['/openapi.json',new URL('backend/openapi.json',root),'application/json'],
+].map(async ([route,file,mime])=>[route,{data:await readFile(file,'utf8'),mime}])));
 await mkdir(new URL('dist/server/',root),{recursive:true});
 await mkdir(new URL('dist/.openai/',root),{recursive:true});
-await writeFile(new URL('dist/server/index.js',root),'const PORTAL_PAGE='+JSON.stringify(extendedPage)+';\nconst ASSETS='+JSON.stringify(assets)+';\n'+server);
+await writeFile(new URL('dist/server/index.js',root),'const PORTAL_PAGE='+JSON.stringify(extendedPage)+';\nconst ASSETS='+JSON.stringify(assets)+';\nconst SWAGGER_ASSETS='+JSON.stringify(swaggerAssets)+';\n'+server);
 await copyFile(new URL('.openai/hosting.json',root),new URL('dist/.openai/hosting.json',root));
 console.log('Built native GPT Site with '+Object.keys(assets).length+' original images. No external backend required.');

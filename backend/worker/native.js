@@ -479,6 +479,16 @@ export default {
    if(url.pathname==='/api/health')return json({ok:true,prototype:true,storage:!!env.DB,files:!!env.BUCKET});
    if(url.pathname.startsWith('/api/'))return await api(request,env);
    if(!['GET','HEAD'].includes(request.method))fail(405,'Method not supported.');
+   const docsPath=url.pathname==='/docs/'?'/docs':url.pathname;
+   if(typeof SWAGGER_ASSETS!=='undefined'&&Object.hasOwn(SWAGGER_ASSETS,docsPath)){
+    const {data,mime}=SWAGGER_ASSETS[docsPath];
+    return new Response(request.method==='HEAD'?null:data,{headers:{
+     'Content-Type':mime+'; charset=utf-8',
+     'Cache-Control':'no-cache',
+     'X-Content-Type-Options':'nosniff',
+     'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    }});
+   }
    if(url.pathname.startsWith('/images/')){
     const asset=typeof ASSETS!=='undefined'?ASSETS[url.pathname]:null;
     if(!asset)fail(404,'Image not found.');

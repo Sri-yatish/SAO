@@ -34,6 +34,11 @@ Open the HTML report with `npx playwright show-report`. To use a compatible syst
 
 Local synthetic QA: node scripts/preview.mjs, loopback port 8770. Its fake owner identity and in-memory SQLite/R2 are not part of production. Stop it after QA.
 
+After `npm ci` and `npm run build`, run `node scripts/preview.mjs` and open
+[Swagger UI](http://127.0.0.1:8770/docs). Use **Try it out** to run either public
+GET operation against the preview. The [API inventory](docs/API_DOCUMENTATION.md)
+also lists protected operations.
+
 Schema changes are additive, generated with npm.cmd run db:generate and committed under `backend/drizzle/`. Do not modify applied migrations or drop live tables.
 
 See docs/FINAL-DELIVERY-2026-11-20.md, docs/CLASSROOM-RESEARCH-AND-DEMO.md, docs/evidence/assistant-evaluation.json and backend/db/schema.ts. Older dated reports describe historical versions and may contain superseded approval rules; this README and the latest delivery report take priority.

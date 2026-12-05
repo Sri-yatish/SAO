@@ -1,0 +1,97 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SAO Portal API",
+    "version": "1.0.0",
+    "description": "Interactive documentation for the public health and service discovery endpoints."
+  },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Check portal health",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Portal and storage binding status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["ok", "prototype", "storage", "files"],
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "prototype": { "type": "boolean" },
+                    "storage": { "type": "boolean", "description": "Whether the database binding is configured." },
+                    "files": { "type": "boolean", "description": "Whether the file storage binding is configured." }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/services": {
+      "get": {
+        "summary": "List campus services",
+        "operationId": "listServices",
+        "responses": {
+          "200": {
+            "description": "Public service catalog and saved service configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["services", "configuration"],
+                  "properties": {
+                    "services": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "description": "Four ordered values: service ID, display name, description, and image filename.",
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "items": { "type": "string" },
+                        "example": ["library", "Library", "Resources, study spaces and library support.", "academics-concept.svg"]
+                      }
+                    },
+                    "configuration": {
+                      "type": "object",
+                      "description": "Saved overrides keyed by service ID.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "enabled": { "type": "integer", "enum": [0, 1] },
+                          "guidance": { "type": "string" },
+                          "version": { "type": "integer" },
+                          "updated": { "type": "string" },
+                          "owner_label": { "type": "string" },
+                          "eligible_programmes": { "type": "string", "description": "JSON-encoded array of programme names." },
+                          "appointments_enabled": { "type": "integer", "enum": [0, 1] }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The catalog could not be loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["detail"],
+                  "properties": { "detail": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
