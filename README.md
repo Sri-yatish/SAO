@@ -10,7 +10,7 @@ The existing green dashboard, exact logo, banner, navigation and request workflo
 
 Help & FAQ includes cited guide retrieval, an authorized request-status tool, browser dictation/read-aloud and optional Gemini/OpenAI/Sarvam adapters. Remote providers require server-only credentials and explicit enablement. A fallback or mock is never claimed to be a live provider result. No paid billing is enabled.
 
-Browser HTML, CSS and JavaScript are in `frontend/src/`. Image assets are in `frontend/public/images/`. The Worker API is in `worker/`. Run the build from the repository root to bundle them into the Sites deployment artifact.
+Browser HTML, CSS and JavaScript are in `frontend/src/`. Image assets are in `frontend/public/images/`. The Worker API is in `backend/worker/`. Run the build from the repository root to bundle them into the Sites deployment artifact.
 
 Validation:
 - npm.cmd test
@@ -18,10 +18,24 @@ Validation:
 - npm.cmd run build
 - npm.cmd run validate
 
+### Playwright API and browser tests
+
+Use Node.js 22.13 or newer. From the repository root, run:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright builds the portal and starts the loopback preview on port 8770 with a synthetic identity and an in-memory database initialized from `backend/drizzle/`. The suite checks API health, saves and retrieves a test request, and navigates from the homepage to a service in Chromium.
+
+Open the HTML report with `npx playwright show-report`. To use a compatible system Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable before running the suite.
+
 Local synthetic QA: node scripts/preview.mjs, loopback port 8770. Its fake owner identity and in-memory SQLite/R2 are not part of production. Stop it after QA.
 
-Schema changes are additive, generated with npm.cmd run db:generate and committed under drizzle/. Do not modify applied migrations or drop live tables.
+Schema changes are additive, generated with npm.cmd run db:generate and committed under `backend/drizzle/`. Do not modify applied migrations or drop live tables.
 
-See docs/FINAL-DELIVERY-2026-11-20.md, docs/CLASSROOM-RESEARCH-AND-DEMO.md, docs/evidence/assistant-evaluation.json and db/schema.ts. Older dated reports describe historical versions and may contain superseded approval rules; this README and the latest delivery report take priority.
+See docs/FINAL-DELIVERY-2026-11-20.md, docs/CLASSROOM-RESEARCH-AND-DEMO.md, docs/evidence/assistant-evaluation.json and backend/db/schema.ts. Older dated reports describe historical versions and may contain superseded approval rules; this README and the latest delivery report take priority.
 
 Never commit .env.local, runtime credentials, local databases or private exports. Records backups exclude R2 object bytes, which need a separate backup. Sites source publication does not overwrite or force-push the original private GitHub repository.

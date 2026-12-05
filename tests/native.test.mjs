@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import worker, {SERVICES} from '../worker/native.js';
+import worker, {SERVICES} from '../backend/worker/native.js';
 
 const origin='https://synthetic-portal.chatgpt.site';
 const identities={limited:['limited-id','limited@example.test'],owner:['owner-id','owner@example.test'],student:['student-id','student@example.test'],other:['other-id','other@example.test'],officer:['officer-id','officer@example.test']};
 function fixture(accounts = identities){
  const raw=new DatabaseSync(':memory:');raw.exec('PRAGMA foreign_keys=ON');
- for(const name of readdirSync(new URL('../drizzle/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort())raw.exec(readFileSync(new URL('../drizzle/'+name,import.meta.url),'utf8'));
+ for(const name of readdirSync(new URL('../backend/drizzle/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort())raw.exec(readFileSync(new URL('../backend/drizzle/'+name,import.meta.url),'utf8'));
  const prepare=query=>({bind(...args){return {
   async first(){return raw.prepare(query).get(...args)??null;},
   async all(){return {results:raw.prepare(query).all(...args)};},
@@ -153,7 +153,7 @@ test('announcements require staff permission and dashboard counts reflect saved 
 });
 
 test('source has no external backend dependency and generated HTML/JS parses',async()=>{
- const source=readFileSync(new URL('../worker/native.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../backend/worker/native.js',import.meta.url),'utf8');
  assert.doesNotMatch(source,/supabase|onrender\.com|PORTAL_BACKEND_ORIGIN/);
  const page=readFileSync(new URL('../frontend/src/index.html',import.meta.url),'utf8').replace('__SERVICES__','[]');
  const script=page.match(/<script>([\s\S]*?)<\/script>/)[1];assert.doesNotThrow(()=>new Function(script));

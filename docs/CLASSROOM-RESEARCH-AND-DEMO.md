@@ -51,7 +51,7 @@ Accessibility review: form labels, keyboard-visible focus, native button control
 
 ## Stage 3: integration and database evidence
 
-Use `db/schema.ts`, immutable migrations and the ERD/API map in FINAL-DELIVERY-2026-11-20.md. Demonstrate the same saved request after refresh, its officer message, history and protected file metadata. Run isolated restore/migration tests; never inspect real private data for classroom screenshots. Original PostgreSQL and hosted D1 are separate deployments and must be labelled accurately.
+Use `backend/db/schema.ts`, immutable migrations and the ERD/API map in FINAL-DELIVERY-2026-11-20.md. Demonstrate the same saved request after refresh, its officer message, history and protected file metadata. Run isolated restore/migration tests; never inspect real private data for classroom screenshots. Original PostgreSQL and hosted D1 are separate deployments and must be labelled accurately.
 
 ## Stage 4: API, retrieval and speech demonstration
 

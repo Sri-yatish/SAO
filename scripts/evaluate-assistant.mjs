@@ -1,5 +1,5 @@
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
-import {answerAssistant} from '../worker/assistant.js';
+import {answerAssistant} from '../backend/worker/assistant.js';
 const cases=JSON.parse(await readFile(new URL('../evals/cases.json',import.meta.url),'utf8'));
 const results=[];for(const item of cases){const result=await answerAssistant(item.question,'en-IN',false,{},'synthetic-eval');const checks={source:item.source?result.sources.some(s=>s.id===item.source):result.sources.length===0,required:!item.mustInclude||result.answer.includes(item.mustInclude),excluded:!item.mustExclude||!result.answer.includes(item.mustExclude)};results.push({id:item.id,category:item.category,expectedSource:item.source,actualSources:result.sources.map(s=>s.id),actualAnswer:result.answer,checks,passed:Object.values(checks).every(Boolean)});}
 await mkdir(new URL('../docs/evidence/',import.meta.url),{recursive:true});const report={mode:'deterministic-reviewed-guide',providerCalls:0,liveProviderEvaluation:false,humanGroundTruth:false,checkedAt:new Date().toISOString(),passed:results.filter(x=>x.passed).length,total:results.length,results,notes:'Code-based regression cases derived from the portal guide. These are not 20 real-user interviews, live model responses, voice-quality tests or an LLM-judge evaluation. Human labelling and provider evaluations remain separate.'};

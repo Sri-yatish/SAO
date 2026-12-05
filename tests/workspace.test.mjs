@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync,existsSync} from 'node:fs';
-import {SERVICES} from '../worker/native.js';
+import {SERVICES} from '../backend/worker/native.js';
 
 function frontend(){
  const elements=new Map();
@@ -58,7 +58,7 @@ test('topic destinations distinguish working enquiry workflow from unconnected i
 });
 
 test('direct loads and refreshes serve the app shell on new public routes; APIs stay protected',async()=>{
- const source=readFileSync(new URL('../worker/native.js',import.meta.url),'utf8').replace('./assistant.js',new URL('../worker/assistant.js',import.meta.url).href).replace('./voice.js',new URL('../worker/voice.js',import.meta.url).href);
+ const source=readFileSync(new URL('../backend/worker/native.js',import.meta.url),'utf8').replace('./assistant.js',new URL('../backend/worker/assistant.js',import.meta.url).href).replace('./voice.js',new URL('../backend/worker/voice.js',import.meta.url).href);
  const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from('const PORTAL_PAGE="restored-shell";\n'+source).toString('base64'));
  for(const route of ['/search/?q=library','/campus/events/','/campus/academics/','/campus/appointments/']){
   const response=await worker.fetch(new Request('https://portal.example'+route),{});assert.equal(response.status,200,route);assert.equal(await response.text(),'restored-shell');

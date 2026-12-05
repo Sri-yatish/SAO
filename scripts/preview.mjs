@@ -5,7 +5,7 @@ import {readFile,readdir} from 'node:fs/promises';
 const source=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const raw=new DatabaseSync(':memory:');raw.exec('PRAGMA foreign_keys=ON');
-for(const name of (await readdir(new URL('../drizzle/',import.meta.url))).filter(x=>x.endsWith('.sql')).sort())raw.exec(await readFile(new URL('../drizzle/'+name,import.meta.url),'utf8'));
+for(const name of (await readdir(new URL('../backend/drizzle/',import.meta.url))).filter(x=>x.endsWith('.sql')).sort())raw.exec(await readFile(new URL('../backend/drizzle/'+name,import.meta.url),'utf8'));
 const DB={prepare(query){return {bind(...args){return {
  async first(){return raw.prepare(query).get(...args)??null;},
  async all(){return {results:raw.prepare(query).all(...args)};},

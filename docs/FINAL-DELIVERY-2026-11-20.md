@@ -45,7 +45,7 @@ erDiagram
     portal_members ||--o{ portal_audit : acts
 ```
 
-`portal_service_config` stores versioned intake flags, guide text, responsible-desk labels, programme labels and appointment opt-in. `portal_assistant_usage` stores daily count keys only, not questions, recordings or answers. The complete authoritative field/key definitions are in `db/schema.ts`; immutable migrations are in `drizzle/`.
+`portal_service_config` stores versioned intake flags, guide text, responsible-desk labels, programme labels and appointment opt-in. `portal_assistant_usage` stores daily count keys only, not questions, recordings or answers. The complete authoritative field/key definitions are in `backend/db/schema.ts`; immutable migrations are in `backend/drizzle/`.
 
 ### Additive migration and rollback
 

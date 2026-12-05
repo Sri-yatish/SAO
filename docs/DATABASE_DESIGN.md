@@ -1,6 +1,6 @@
 # Native database design
 
-Schema source: `db/schema.ts`; generated immutable migrations: `drizzle/`.
+Schema source: `backend/db/schema.ts`; generated immutable migrations: `backend/drizzle/`.
 0000 creates the six original tables. 0001 adds profile/service-scope columns and
 service configuration, read receipts and administrative audit tables. 0002 adds
 the read-version column. Migrations are schema-only and preserve existing rows.

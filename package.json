@@ -5,9 +5,15 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "db:generate": "drizzle-kit generate",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate --config backend/drizzle.config.ts",
     "validate": "node scripts/validate-artifact.mjs"
   },
-  "dependencies": {"drizzle-orm": "0.45.2"},
-  "devDependencies": {"drizzle-kit": "0.31.10"}
+  "dependencies": {
+    "drizzle-orm": "0.45.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "drizzle-kit": "0.31.10"
+  }
 }
