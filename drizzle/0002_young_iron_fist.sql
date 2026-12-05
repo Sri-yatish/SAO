@@ -1,0 +1,1 @@
+ALTER TABLE `portal_reads` ADD `version` integer DEFAULT -1 NOT NULL;

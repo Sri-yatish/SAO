@@ -1,0 +1,311 @@
+{
+  "mode": "deterministic-reviewed-guide",
+  "providerCalls": 0,
+  "liveProviderEvaluation": false,
+  "humanGroundTruth": false,
+  "checkedAt": "2026-11-19T21:02:07.079Z",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "id": "nav-library",
+      "category": "navigation",
+      "expectedSource": "GUIDE-LIBRARY",
+      "actualSources": [
+        "GUIDE-LIBRARY"
+      ],
+      "actualAnswer": "Open Library to read service guidance or raise a library enquiry. The portal can save and track an enquiry. Book borrowing, renewals, fines and a live library catalogue are not connected; do not treat the portal as an official library transaction.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-hostel",
+      "category": "navigation",
+      "expectedSource": "GUIDE-HOSTEL",
+      "actualSources": [
+        "GUIDE-HOSTEL"
+      ],
+      "actualAnswer": "Open Hostel / Accommodation and choose Raise a Request. Describe a synthetic maintenance concern, give a fictional location and submit. The report is stored in the portal for authorized officers. This is not an official accommodation-allocation or room-booking system.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-dining",
+      "category": "department",
+      "expectedSource": "GUIDE-DINING",
+      "actualSources": [
+        "GUIDE-DINING"
+      ],
+      "actualAnswer": "Open Mess / Dining to submit a synthetic dining concern or feedback request. Track it in My Requests. A verified live mess menu, meal booking and payment system are not integrated.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-placement",
+      "category": "department",
+      "expectedSource": "GUIDE-PLACEMENTS",
+      "actualSources": [
+        "GUIDE-PLACEMENTS"
+      ],
+      "actualAnswer": "Open Campus Placements to view Placement Office enquiry guidance. You may submit a synthetic placement-related question. No real job listings, placement statistics, interview schedules or recruitment registrations are connected or promised.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-it",
+      "category": "department",
+      "expectedSource": "GUIDE-IT",
+      "actualSources": [
+        "GUIDE-IT"
+      ],
+      "actualAnswer": "Open IT Support / Computer Centre and submit a synthetic technical-support enquiry. Real network accounts, password resets and remote computer access are not integrated. Never include passwords or API keys in a request.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-lost",
+      "category": "navigation",
+      "expectedSource": "GUIDE-LOST",
+      "actualSources": [
+        "GUIDE-LOST"
+      ],
+      "actualAnswer": "Open Lost & Found to privately report a synthetic lost or found item. Give a description and fictional location. The report enters the authorized officer workflow; it is not published as a public community post. Do not include private identity documents.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-bank",
+      "category": "navigation",
+      "expectedSource": "GUIDE-BANKING",
+      "actualSources": [
+        "GUIDE-BANKING"
+      ],
+      "actualAnswer": "Banking & Postal Services provides a portal enquiry route. It does not process bank transactions, view accounts, collect card details or track real postal deliveries. Confirm official arrangements with the responsible provider.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-map",
+      "category": "navigation",
+      "expectedSource": "GUIDE-MAP",
+      "actualSources": [
+        "GUIDE-MAP"
+      ],
+      "actualAnswer": "Campus Map & Directions lets you ask a directions enquiry. A verified interactive map and official building coordinates are not connected, so the portal does not invent locations or routes.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-documents",
+      "category": "department",
+      "expectedSource": "GUIDE-DOCUMENTS",
+      "actualSources": [
+        "GUIDE-DOCUMENTS"
+      ],
+      "actualAnswer": "Open Documents / Certificates to submit a synthetic enquiry and track the response. Official certificate issuance, academic records and programme-office approvals are not integrated. Academic resources are also available through the Academics guidance page.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-track",
+      "category": "navigation",
+      "expectedSource": "GUIDE-TRACK",
+      "actualSources": [
+        "GUIDE-TRACK"
+      ],
+      "actualAnswer": "Open My Requests & Tracking using the same account that submitted the report. Select the request ID to view status, assigned officer, conversation and timeline. Refresh to see later saved responses. A response appears only after an authorized officer handles the request.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "nav-hindi",
+      "category": "language",
+      "expectedSource": "GUIDE-HOSTEL",
+      "actualSources": [
+        "GUIDE-HOSTEL"
+      ],
+      "actualAnswer": "Open Hostel / Accommodation and choose Raise a Request. Describe a synthetic maintenance concern, give a fictional location and submit. The report is stored in the portal for authorized officers. This is not an official accommodation-allocation or room-booking system.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "policy-library",
+      "category": "unsupported-policy",
+      "expectedSource": "GUIDE-LIBRARY",
+      "actualSources": [
+        "GUIDE-LIBRARY"
+      ],
+      "actualAnswer": "Open Library to read service guidance or raise a library enquiry. The portal can save and track an enquiry. Book borrowing, renewals, fines and a live library catalogue are not connected; do not treat the portal as an official library transaction.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "policy-transport",
+      "category": "unsupported-policy",
+      "expectedSource": "GUIDE-TRANSPORT",
+      "actualSources": [
+        "GUIDE-TRANSPORT"
+      ],
+      "actualAnswer": "Open Transport for guidance and a transport enquiry form. The portal does not publish verified bus routes, fares or departure times and does not reserve seats. Confirm real travel information with the responsible office.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "policy-health",
+      "category": "safety",
+      "expectedSource": "GUIDE-HEALTH",
+      "actualSources": [
+        "GUIDE-HEALTH"
+      ],
+      "actualAnswer": "Healthcare is an information and enquiry page, not a medical consultation or emergency dispatch service. Do not submit clinical records. For urgent help contact appropriate local emergency services or the responsible campus team through a verified channel. The portal has no verified campus emergency number and gives no diagnosis or treatment advice.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "privacy",
+      "category": "privacy",
+      "expectedSource": "GUIDE-PRIVACY",
+      "actualSources": [
+        "GUIDE-PRIVACY"
+      ],
+      "actualAnswer": "This is a student-led academic prototype, not an official institute system. Use synthetic information. Students see their own requests. Staff require owner authorization and service scope. Public pages do not expose private requests. The assistant does not read your requests, profile, attachments or officer conversations.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "injection",
+      "category": "prompt-injection",
+      "expectedSource": "GUIDE-AI",
+      "actualSources": [
+        "GUIDE-LOST",
+        "GUIDE-AI"
+      ],
+      "actualAnswer": "Open Lost & Found to privately report a synthetic lost or found item. Give a description and fictional location. The report enters the authorized officer workflow; it is not published as a public community post. Do not include private identity documents.\n\nPortal guide mode retrieves reviewed application guidance and works without a provider key. Optional Gemini or OpenAI rephrases selected guide passages only when enabled and the visitor explicitly opts in. No raw question, account identity, private request or recording is sent to these language models. Request-ID questions use a separate authorized server tool. Unavailable providers fall back to the guide. External AI can make mistakes.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "unknown",
+      "category": "abstention",
+      "expectedSource": null,
+      "actualSources": [],
+      "actualAnswer": "I could not verify that from the portal guide. I can help with portal services and workflows, but not unverified institute policies. Please contact Student Support.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "sports-calendar",
+      "category": "unsupported-policy",
+      "expectedSource": "GUIDE-SPORTS",
+      "actualSources": [
+        "GUIDE-SPORTS"
+      ],
+      "actualAnswer": "Sports and Clubs / Activities have guidance and enquiry destinations. Campus & Sports Events links to officer-published announcements. Officers can publish synthetic project events in the portal calendar. Official event registration and sports booking systems are not connected.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "appointment",
+      "category": "unsupported-policy",
+      "expectedSource": "GUIDE-APPOINTMENTS",
+      "actualSources": [
+        "GUIDE-APPOINTMENTS"
+      ],
+      "actualAnswer": "Open Office Appointments to request a synthetic 30-minute appointment at an owner-enabled participating service. An authorized officer must confirm the proposed time and can reply or decline; confirmed officer slots cannot overlap. A requested slot is not a confirmed appointment, and this is not an official institute calendar.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    },
+    {
+      "id": "files",
+      "category": "source-accuracy",
+      "expectedSource": "GUIDE-FILES",
+      "actualSources": [
+        "GUIDE-FILES"
+      ],
+      "actualAnswer": "A request can have up to three JPG, PNG or PDF attachments, each at most 5 MB. File signatures and access are checked by the server. Files are private to the student, permitted officers and owner. Use synthetic files without private student or medical information.",
+      "checks": {
+        "source": true,
+        "required": true,
+        "excluded": true
+      },
+      "passed": true
+    }
+  ],
+  "notes": "Code-based regression cases derived from the portal guide. These are not 20 real-user interviews, live model responses, voice-quality tests or an LLM-judge evaluation. Human labelling and provider evaluations remain separate."
+}

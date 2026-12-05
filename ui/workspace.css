@@ -1,0 +1,53 @@
+/* Green workspace restored from the user's preferred dashboard reference. */
+.top{border-bottom:2px solid var(--gold)}
+.sidebar{background:#005b38;color:#fff;padding:18px 12px}
+.sidebar .side-label{color:#c5ddcc;font-size:11px;margin-top:16px}
+.sidebar .nav{color:#f3faf5;gap:12px;font-size:14px;padding:12px;min-height:46px}
+.sidebar .nav:hover{background:#ffffff16}
+.sidebar .nav.active{background:var(--gold);color:#153b28;font-weight:750}
+.sidebar .side-footer{color:#d3e5d9;border-color:#ffffff33}
+.workspace-brand{display:flex;align-items:center;gap:10px;padding:8px 10px 20px;border-bottom:1px solid #ffffff33;font-size:14px;letter-spacing:.04em;font-weight:750}
+.workspace-brand img{width:44px;height:44px;object-fit:contain;flex:none}
+.workspace-brand small{display:block;font-size:10px;line-height:1.6;margin-top:4px}
+.wi{flex:none;vertical-align:middle}
+.page-heading{align-items:flex-start}
+.workspace-search{margin:0 0 22px}
+.workspace-search>label{display:block;font-size:15px;font-weight:700;margin-bottom:10px;color:#16482d}
+.workspace-search>div{display:flex;align-items:center;gap:12px;border:1px solid #cbdcd0;border-radius:10px;padding:7px 8px 7px 15px;background:white;box-shadow:0 3px 12px #173c2705}
+.workspace-search input{min-width:0;flex:1;width:100%;border:0;padding:9px 0;background:transparent;font-size:14px}
+.workspace-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.workspace-stat-grid .stat{padding:17px 15px;transition:box-shadow .15s}
+.workspace-stat-grid .stat:hover{box-shadow:0 4px 15px #17452c15}
+.workspace-stat-grid .stat strong{font-size:27px;line-height:1.3;margin-bottom:5px}
+.office-label{font-size:11px;line-height:1.5;color:#526a5b;display:block;margin-top:10px}
+.card-cta{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card-cta .wi{width:17px;height:17px}
+.service-card{display:flex;flex-direction:column;height:100%;min-width:0}
+.service-card .card-body{display:flex;flex:1;flex-direction:column}
+.service-card .card-cta{margin-top:auto;padding-top:12px}
+.campus-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:24px}
+.office-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.office-card{padding:20px;background:white;border:1px solid var(--line);border-radius:12px;min-width:0}
+.office-card>.wi{color:var(--green);margin-bottom:12px}
+.office-card h3{font-size:15px;margin:0 0 7px;line-height:1.4}
+.office-card p{font-size:13px;color:var(--muted);margin:0}
+.office-card:hover{border-color:#7aab8b}
+.recent-panel{margin-top:26px}
+.recent-panel .section-heading,.right-rail .section-heading{margin-top:0}
+.recent-item{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.recent-item:last-child{border-bottom:0}
+.recent-item>div{min-width:0;overflow-wrap:anywhere}
+.recent-item small{font-size:12px;color:var(--muted)}
+.recent-item h3{font-size:15px;line-height:1.45;margin:5px 0}
+.campus-highlight{background:#fffdf7}
+.campus-highlight h3{margin:15px 0 0}
+.right-rail .section-heading h2{font-size:17px;margin:0}
+.right-rail .text-link{font-size:12px}
+.service-detail-image{object-position:center}
+@media(min-width:1500px){.home-grid .service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1800px){.home-grid .service-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1250px){.workspace-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.campus-modules{grid-template-columns:1fr}.campus-modules .service-image{height:150px}.office-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.top-search{display:flex;max-width:none;width:100%;min-width:0;flex-basis:100%;order:5}.top{flex-wrap:wrap}.workspace-search>div{gap:8px;padding-left:10px}.workspace-search input{font-size:16px}.workspace-search .btn{padding:10px;font-size:13px}.workspace-search .wi{display:none}.workspace-stat-grid{gap:10px}.workspace-stat-grid .stat{padding:14px}.workspace-stat-grid .stat span{font-size:12px}.office-grid{gap:11px}.office-card{padding:15px}.recent-item{align-items:flex-start;flex-wrap:wrap}.page-heading h1{font-size:26px}}
+@media(max-width:360px){.office-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
