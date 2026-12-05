@@ -10,6 +10,8 @@ The existing green dashboard, exact logo, banner, navigation and request workflo
 
 Help & FAQ includes cited guide retrieval, an authorized request-status tool, browser dictation/read-aloud and optional Gemini/OpenAI/Sarvam adapters. Remote providers require server-only credentials and explicit enablement. A fallback or mock is never claimed to be a live provider result. No paid billing is enabled.
 
+Browser HTML, CSS and JavaScript are in `frontend/src/`. Image assets are in `frontend/public/images/`. The Worker API is in `worker/`. Run the build from the repository root to bundle them into the Sites deployment artifact.
+
 Validation:
 - npm.cmd test
 - node scripts/evaluate-assistant.mjs

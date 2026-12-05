@@ -1,12 +1,13 @@
 import {mkdir,copyFile,readFile,readdir,writeFile} from 'node:fs/promises';
 import {SERVICES} from '../worker/native.js';
 const root=new URL('../',import.meta.url),assets={};
-for(const name of await readdir(new URL('public/images/',root))){
- const data=await readFile(new URL('public/images/'+name,root));
+const frontend=new URL('frontend/',root);
+for(const name of await readdir(new URL('public/images/',frontend))){
+ const data=await readFile(new URL('public/images/'+name,frontend));
  assets['/images/'+name]={data:data.toString('base64'),mime:name.endsWith('.svg')?'image/svg+xml':name.endsWith('.png')?'image/png':name.endsWith('.jpg')?'image/jpeg':'image/webp'};
 }
-const page=(await readFile(new URL('ui/index.html',root),'utf8')).replace('__SERVICES__',JSON.stringify(SERVICES));
-const extendedPage=page.replace('</style>', '\n'+await readFile(new URL('ui/workspace.css',root),'utf8')+'\n'+await readFile(new URL('ui/lobby.css',root),'utf8')+'\n</style>').replace('</script>', '\n'+await readFile(new URL('ui/extensions.js',root),'utf8')+'\n'+await readFile(new URL('ui/workspace.js',root),'utf8')+'\n'+await readFile(new URL('ui/staff-queue.js',root),'utf8')+'\n'+await readFile(new URL('ui/assistant.js',root),'utf8')+'\n'+await readFile(new URL('ui/sarvam.js',root),'utf8')+'\n'+await readFile(new URL('ui/campus.js',root),'utf8')+'\n</script>');
+const page=(await readFile(new URL('src/index.html',frontend),'utf8')).replace('__SERVICES__',JSON.stringify(SERVICES));
+const extendedPage=page.replace('</style>', '\n'+await readFile(new URL('src/workspace.css',frontend),'utf8')+'\n'+await readFile(new URL('src/lobby.css',frontend),'utf8')+'\n</style>').replace('</script>', '\n'+await readFile(new URL('src/extensions.js',frontend),'utf8')+'\n'+await readFile(new URL('src/workspace.js',frontend),'utf8')+'\n'+await readFile(new URL('src/staff-queue.js',frontend),'utf8')+'\n'+await readFile(new URL('src/assistant.js',frontend),'utf8')+'\n'+await readFile(new URL('src/sarvam.js',frontend),'utf8')+'\n'+await readFile(new URL('src/campus.js',frontend),'utf8')+'\n</script>');
 const knowledge=(await readFile(new URL('worker/knowledge.js',root),'utf8')).replaceAll('export ','');
 const assistant=(await readFile(new URL('worker/assistant.js',root),'utf8')).replace(/^import .*;\r?\n/m,'').replaceAll('export ','');
 const voice=(await readFile(new URL('worker/voice.js',root),'utf8')).replace(/^import .*;\r?\n/m,'').replaceAll('export ','');

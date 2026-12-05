@@ -155,7 +155,7 @@ test('announcements require staff permission and dashboard counts reflect saved 
 test('source has no external backend dependency and generated HTML/JS parses',async()=>{
  const source=readFileSync(new URL('../worker/native.js',import.meta.url),'utf8');
  assert.doesNotMatch(source,/supabase|onrender\.com|PORTAL_BACKEND_ORIGIN/);
- const page=readFileSync(new URL('../ui/index.html',import.meta.url),'utf8').replace('__SERVICES__','[]');
+ const page=readFileSync(new URL('../frontend/src/index.html',import.meta.url),'utf8').replace('__SERVICES__','[]');
  const script=page.match(/<script>([\s\S]*?)<\/script>/)[1];assert.doesNotThrow(()=>new Function(script));
  assert.match(page,/IIM LUCKNOW STUDENT AFFAIRS PORTAL/);assert.match(page,/max-width:650px/);
  assert.doesNotMatch(page,/AI-generated|AI powered|Campus Connect|Nexus/);
@@ -217,8 +217,8 @@ test('administrative changes are audited and records export is owner-only and re
 });
 
 test('combined frontend scripts parse, expose all new routes, and preserve hosted sign-in',async()=>{
- const page=readFileSync(new URL('../ui/index.html',import.meta.url),'utf8').replace('__SERVICES__','[]');
- const core=page.match(/<script>([\s\S]*?)<\/script>/)[1],extra=readFileSync(new URL('../ui/extensions.js',import.meta.url),'utf8');
+ const page=readFileSync(new URL('../frontend/src/index.html',import.meta.url),'utf8').replace('__SERVICES__','[]');
+ const core=page.match(/<script>([\s\S]*?)<\/script>/)[1],extra=readFileSync(new URL('../frontend/src/extensions.js',import.meta.url),'utf8');
  assert.doesNotThrow(()=>new Function(core+'\n'+extra));
  for(const route of ['/profile','/notifications','/help','/insights','/staff/services','/staff/audit'])assert.ok(extra.includes(route));
  assert.match(page,/signin-with-chatgpt/);assert.match(page,/Continue with Google/);assert.doesNotMatch(extra,/client_secret|GOOGLE_CLIENT_SECRET/);

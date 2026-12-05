@@ -8,10 +8,10 @@ function frontend(){
  const elements=new Map();
  const element=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',classList:{remove(){}},setAttribute(){},getBoundingClientRect(){return {height:94};}});return elements.get(id);};
  const context=vm.createContext({console,URLSearchParams,Intl,FormData,crypto,setTimeout,clearTimeout,location:{pathname:'/',search:''},history:{pushState(){}},window:{addEventListener(){},scrollTo(){}},document:{addEventListener(){},getElementById:element,querySelector:()=>element('top'),documentElement:{style:{setProperty(){}}}}});
- const page=readFileSync(new URL('../ui/index.html',import.meta.url),'utf8').replace('__SERVICES__',JSON.stringify(SERVICES));
+ const page=readFileSync(new URL('../frontend/src/index.html',import.meta.url),'utf8').replace('__SERVICES__',JSON.stringify(SERVICES));
  const core=page.match(/<script>([\s\S]*?)<\/script>/)[1].replace('});session();','});');
- const extra=readFileSync(new URL('../ui/extensions.js',import.meta.url),'utf8');
- const workspace=readFileSync(new URL('../ui/workspace.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../ui/staff-queue.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../ui/assistant.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../ui/sarvam.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../ui/campus.js',import.meta.url),'utf8');
+ const extra=readFileSync(new URL('../frontend/src/extensions.js',import.meta.url),'utf8');
+ const workspace=readFileSync(new URL('../frontend/src/workspace.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../frontend/src/staff-queue.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../frontend/src/assistant.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../frontend/src/sarvam.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../frontend/src/campus.js',import.meta.url),'utf8');
  vm.runInContext(core+'\n'+extra+'\n'+workspace,context);
  return {run:code=>vm.runInContext(code,context),context,elements};
 }
@@ -21,7 +21,7 @@ test('dashboard links all original service categories, offices and campus module
  for(const service of SERVICES)assert.ok(html.includes('/services/'+service[0]+'/'));
  for(const title of ['Student dashboard','STUDENT AFFAIRS','Placement Office','Programme Office','My recent activity','Upcoming events','What can we help you find?'])assert.ok(html.includes(title));
  assert.ok(html.includes('/campus/events/'));assert.ok(html.includes('home-events'));
- for(const match of html.matchAll(/src="\/images\/([^"?]+)"/g))assert.ok(existsSync(new URL('../public/images/'+match[1],import.meta.url)),match[1]);
+ for(const match of html.matchAll(/src="\/images\/([^"?]+)"/g))assert.ok(existsSync(new URL('../frontend/public/images/'+match[1],import.meta.url)),match[1]);
  assert.doesNotMatch(html,/Nexus|IEM Lucknow|localStorage|AI-powered|Manifest - Varchasva/);
 });
 
@@ -127,7 +127,7 @@ test('lobby uses hosted sign-in for visitors and links signed-in users to a prot
  assert.match(visitor,/LEVEL UP YOUR <em>CAMPUS EXPERIENCE\./);
  assert.match(visitor,/href="\/signin-with-chatgpt\?return_to=%2Fstudent%2Fdashboard%2F"/);
  assert.doesNotMatch(visitor,/Open Dashboard/);
- assert.ok(existsSync(new URL('../public/images/campus-lobby-dusk.jpg',import.meta.url)));
+ assert.ok(existsSync(new URL('../frontend/public/images/campus-lobby-dusk.jpg',import.meta.url)));
  f.context.location.pathname='/student/dashboard/';
  await f.run('render()');
  assert.match(f.elements.get('content').innerHTML,/Welcome to Student Affairs/);
